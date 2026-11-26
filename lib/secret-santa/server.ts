@@ -21,14 +21,23 @@ function need(name: string, devValue: string): string {
   throw new Error(`Secret santa: the ${name} environment variable is not set`);
 }
 
+// Each value is read only when it is used, so one missing variable breaks
+// only the thing that needs it, not every secret santa route.
 export const env = () => ({
   // SANTA_PASSWORD_HASH (see sharedPasswordHash) is what production uses.
   // SANTA_PASSWORD, the plain word, still works locally.
-  passwordHash:
-    process.env.SANTA_PASSWORD_HASH?.trim().toLowerCase() ||
-    sharedPasswordHash(need("SANTA_PASSWORD", "dev")),
-  adminPassword: need("SANTA_ADMIN_PASSWORD", "dev-admin"),
-  secret: need("SANTA_SECRET", "dev-secret-not-for-production"),
+  get passwordHash() {
+    return (
+      process.env.SANTA_PASSWORD_HASH?.trim().toLowerCase() ||
+      sharedPasswordHash(need("SANTA_PASSWORD", "dev"))
+    );
+  },
+  get adminPassword() {
+    return need("SANTA_ADMIN_PASSWORD", "dev-admin");
+  },
+  get secret() {
+    return need("SANTA_SECRET", "dev-secret-not-for-production");
+  },
 });
 
 // Route handlers can be bundled separately in development, so the memory
