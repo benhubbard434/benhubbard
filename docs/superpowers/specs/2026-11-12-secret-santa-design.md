@@ -104,8 +104,11 @@ Only Ben runs the draws, from admin. The two santas are called **Hubbard**
 
 ### Access
 
-- **Shared password**: env `SANTA_PASSWORD` (value "Christmas", set in
-  Netlify, not in git). Compared case-insensitively after trimming, in
+- **Shared password**: env `SANTA_PASSWORD_HASH`, the sha256 of the
+  lowercased word "Christmas", set in Netlify, not in git. (Changed
+  2026-11-26: Netlify's secret scan kept finding the plain word in the pages
+  and refusing to deploy. `SANTA_PASSWORD`, the plain word, still works
+  locally.) Compared case-insensitively after trimming, in
   constant time. (Claude's call: family will type "christmas".)
 - **Admin password**: env `SANTA_ADMIN_PASSWORD`, a long random value,
   compared exactly.

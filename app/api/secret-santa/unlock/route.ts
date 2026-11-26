@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { env, recordAttempt, sameOrigin, setSession, tooManyAttempts } from "@/lib/secret-santa/server";
-import { safeEqual } from "@/lib/secret-santa/tokens";
+import { safeEqual, sharedPasswordHash } from "@/lib/secret-santa/tokens";
 
 export async function POST(req: NextRequest) {
   if (!sameOrigin(req)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   const ok =
     role === "admin"
       ? safeEqual(password, env().adminPassword)
-      : safeEqual(password.trim().toLowerCase(), env().password.trim().toLowerCase());
+      : safeEqual(sharedPasswordHash(password), env().passwordHash);
 
   if (!ok) {
     await recordAttempt(req);

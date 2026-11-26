@@ -4,7 +4,7 @@ import { ATTEMPTS, SESSION_MS } from "./config.ts";
 import { createMemoryStore } from "./memory-store.ts";
 import type { Store } from "./store.ts";
 import { createSupabaseStore } from "./supabase-store.ts";
-import { hashIp, makeSession, readSession, type Role } from "./tokens.ts";
+import { hashIp, makeSession, readSession, sharedPasswordHash, type Role } from "./tokens.ts";
 
 const COOKIE: Record<Role, string> = { member: "santa_session", admin: "santa_admin" };
 
@@ -22,7 +22,11 @@ function need(name: string, devValue: string): string {
 }
 
 export const env = () => ({
-  password: need("SANTA_PASSWORD", "dev"),
+  // SANTA_PASSWORD_HASH (see sharedPasswordHash) is what production uses.
+  // SANTA_PASSWORD, the plain word, still works locally.
+  passwordHash:
+    process.env.SANTA_PASSWORD_HASH?.trim().toLowerCase() ||
+    sharedPasswordHash(need("SANTA_PASSWORD", "dev")),
   adminPassword: need("SANTA_ADMIN_PASSWORD", "dev-admin"),
   secret: need("SANTA_SECRET", "dev-secret-not-for-production"),
 });

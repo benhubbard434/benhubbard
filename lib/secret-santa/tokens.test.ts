@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { hashIp, linkToken, makeSession, readLinkToken, readSession, safeEqual } from "./tokens.ts";
+import { hashIp, linkToken, makeSession, readLinkToken, readSession, safeEqual, sharedPasswordHash } from "./tokens.ts";
 
 const secret = "test-secret-test-secret-test-secret";
 const id = "3f2b8c1e-0000-4000-8000-123456789abc";
@@ -51,4 +51,10 @@ test("IP hashes are stable, salted and not the IP", () => {
   assert.equal(hashIp(secret, "1.2.3.4"), hashIp(secret, "1.2.3.4"));
   assert.notEqual(hashIp(secret, "1.2.3.4"), hashIp("another-secret", "1.2.3.4"));
   assert.ok(!hashIp(secret, "1.2.3.4").includes("1.2.3.4"));
+});
+
+test("the shared password fingerprint ignores case and spaces, and is not the word", () => {
+  assert.equal(sharedPasswordHash("  Snowfall "), sharedPasswordHash("snowfall"));
+  assert.notEqual(sharedPasswordHash("snowfall"), sharedPasswordHash("snowfal"));
+  assert.match(sharedPasswordHash("snowfall"), /^[0-9a-f]{64}$/);
 });
