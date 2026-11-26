@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanWishes } from "./wishes.ts";
+import { cleanWishes, wishesFor } from "./wishes.ts";
 
 test("three wishes are accepted and tidied", () => {
   assert.deepEqual(cleanWishes(["  socks ", "a   book", "tea"]), ["socks", "a book", "tea"]);
@@ -26,4 +26,16 @@ test("no more than eight wishes are kept", () => {
 test("each wish is capped at 200 characters", () => {
   const result = cleanWishes(["x".repeat(500), "b", "c"]);
   assert.equal(result?.[0].length, 200);
+});
+
+test("someone in one santa shows their whole list", () => {
+  assert.deepEqual(wishesFor(["a", "b", "c"], "a", false), ["a", "b", "c"]);
+  assert.deepEqual(wishesFor(["a", "b", "c"], "b", false), ["a", "b", "c"]);
+});
+
+test("someone in both santas has their list split in half, with nothing shared", () => {
+  assert.deepEqual(wishesFor(["a", "b", "c", "d"], "a", true), ["a", "b"]);
+  assert.deepEqual(wishesFor(["a", "b", "c", "d"], "b", true), ["c", "d"]);
+  assert.deepEqual(wishesFor(["a", "b", "c"], "a", true), ["a", "b"]);
+  assert.deepEqual(wishesFor(["a", "b", "c"], "b", true), ["c"]);
 });

@@ -17,8 +17,9 @@ search engines.
 - Sign-up page: name, email, three wish list items, with the option to add
   up to five more (added 2026-11-16).
 - Draw page: blank ("the draw hasn't happened yet") until Ben runs the draw,
-  then shows each person only their own recipient(s) and that person's three
-  items.
+  then shows each person only their own recipient(s) and that person's wish
+  list. Someone in both santas has their list split in half: Hubbard sees the
+  first half (and the odd one out), Algar the rest (added 2026-11-26).
 - Admin section for Ben: put people into one or both santas, mark couples,
   run each draw, wipe everything afterwards.
 - The draw is random, never pairs a couple, never gives someone themselves.

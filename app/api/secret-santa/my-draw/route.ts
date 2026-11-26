@@ -3,6 +3,7 @@ import { SIDES } from "@/lib/secret-santa/config";
 import { env, getStore, recordAttempt, sameOrigin, tooManyAttempts } from "@/lib/secret-santa/server";
 import { inSide, SIDE_KEYS } from "@/lib/secret-santa/state";
 import { readLinkToken } from "@/lib/secret-santa/tokens";
+import { wishesFor } from "@/lib/secret-santa/wishes";
 
 /** Returns one person's own draw, and nothing about anyone else's. */
 export async function POST(req: NextRequest) {
@@ -28,7 +29,9 @@ export async function POST(req: NextRequest) {
     return {
       side,
       label: SIDES[side],
-      recipient: recipient ? { name: recipient.name, items: recipient.items } : null,
+      recipient: recipient
+        ? { name: recipient.name, items: wishesFor(recipient.items, side, recipient.inA && recipient.inB) }
+        : null,
     };
   });
 
