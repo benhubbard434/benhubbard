@@ -3,9 +3,10 @@
 import { useState } from "react";
 
 const topics = [
-  "Content Collaboration",
-  "CX Consulting",
-  "Let's Work Together",
+  "Speaking",
+  "Collaboration",
+  "AI Consultancy",
+  "Working Together",
 ];
 
 type FormData = {
