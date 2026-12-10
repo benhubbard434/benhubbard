@@ -52,7 +52,7 @@ const SITEWIDE: AiProvenance = {
 /** Only pages that differ from the sitewide claims above. */
 const PAGES: Record<string, Partial<AiProvenance>> = {
   "/": {
-    words: { level: "mostly", note: "Lobby copy drafted by Claude from facts elsewhere on the site, until I rewrite it." },
+    words: { level: "mostly", note: "Drafted with Claude from facts elsewhere on the site, then edited." },
   },
   "/side-quests/public-speaking": {
     words: { level: "some", note: "Copy taken from the talk, with AI." },

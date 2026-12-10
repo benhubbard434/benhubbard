@@ -52,11 +52,9 @@ export default async function Home() {
         <div className="absolute inset-x-0 bottom-0 px-5 pb-32 sm:px-10 md:pb-36">
           <div className="mx-auto max-w-6xl text-white">
             <h1 className="font-display text-display">Ben Hubbard</h1>
-            <p className="font-subhead mt-3 text-h3 text-white/90">
-              Customer success leader. Runner. Maker of things.
-            </p>
-            <p className="mt-5 max-w-xl text-white/80">
-              This site is my museum: the work, the miles, the music and the side quests. Have a wander.
+            <p className="font-subhead mt-3 max-w-2xl text-h3 text-white/90">
+              I manage a customer success team at Ashby. This site is where I keep everything else:
+              running, music, travel and the things I&apos;ve made.
             </p>
             <a
               href="#front-desk"
@@ -97,7 +95,6 @@ export default async function Home() {
       <section className="px-5 pt-20 pb-16 sm:px-10">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-display text-h1">The rooms</h2>
-          <p className="font-subhead mt-2 text-h4 text-gray-600">Pick a door.</p>
           <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {rooms.map((room, i) => (
               <li key={room.href}>
@@ -126,7 +123,6 @@ export default async function Home() {
       <section className="pt-8 pb-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-10">
           <h2 className="font-display text-h1">Hall of fame</h2>
-          <p className="font-subhead mt-2 text-h4 text-gray-600">A few things I&apos;m proud of, newest first.</p>
         </div>
         <ol className="mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 sm:scroll-px-10 sm:px-10 lg:scroll-px-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))]">
           {hallOfFame.map((plaque) => (
@@ -144,12 +140,13 @@ export default async function Home() {
         </ol>
       </section>
 
-      {/* ── Front desk ───────────────────────────────────────────────── */}
+      {/* ── Work with me ───────────────────────────────────────────────── */}
       <section id="front-desk" className="scroll-mt-4 bg-[var(--color-onyx)] px-5 pt-20 pb-36 text-white sm:px-10">
         <div className="mx-auto max-w-6xl">
-          <h2 className="font-display text-h1">Front desk</h2>
+          <h2 className="font-display text-h1">Work with me</h2>
           <p className="font-subhead mt-2 max-w-2xl text-h3 text-white/80">
-            I take on a small amount of outside work. If one of these sounds useful, say hello.
+            Alongside my day job I do a bit of freelance work. If you need help with either of these,
+            get in touch.
           </p>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {offers.map((offer) => (
