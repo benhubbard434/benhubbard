@@ -1,14 +1,6 @@
 import ContactForm from "./ContactForm";
 
-type Props = {
-  /** `?topic=` pre-selects a topic, so the home page's offers land on theirs. */
-  searchParams: Promise<{ topic?: string | string[] }>;
-};
-
-export default async function ContactPage({ searchParams }: Props) {
-  const { topic } = await searchParams;
-  const initialTopic = (Array.isArray(topic) ? topic[0] : topic) ?? "";
-
+export default function ContactPage() {
   return (
     <main
       data-full-bleed
@@ -18,7 +10,7 @@ export default async function ContactPage({ searchParams }: Props) {
           "linear-gradient(135deg, var(--color-blue) 0%, var(--color-tomato-jam) 100%)",
       }}
     >
-      <ContactForm initialTopic={initialTopic} />
+      <ContactForm />
     </main>
   );
 }

@@ -1,7 +1,7 @@
 /**
- * The home page is the museum's lobby: a map of the rooms, a hall of fame and
- * a front desk for anyone who wants to hire me. Every fact here is taken from
- * elsewhere on the site, so when one changes there, change it here too.
+ * The home page is the museum's lobby: a map of the rooms and a hall of fame.
+ * Every fact here is taken from elsewhere on the site, so when one changes
+ * there, change it here too.
  */
 
 import { places } from "./travel";
@@ -128,27 +128,4 @@ export const hallOfFame: Plaque[] = [
   },
   { year: "2015", title: "Launched benhubbard.co.uk", href: "/side-quests/building-this-website" },
   { year: "2014", title: "Ran a marathon", detail: "4:16:54", href: "/running" },
-];
-
-export type Offer = {
-  title: string;
-  body: string;
-  cta: string;
-  /** Pre-selects this topic on the contact form. */
-  topic: string;
-};
-
-export const offers: Offer[] = [
-  {
-    title: "Customer success",
-    body: "Help setting up onboarding, renewals or a CS team. I've done this at Taxi for Email, Bird and Ashby, so I've probably seen your problem before.",
-    cta: "Get in touch",
-    topic: "CX Consulting",
-  },
-  {
-    title: "Websites",
-    body: "Small sites for small businesses and side projects. I designed and built this one, so you can see what you'd get.",
-    cta: "Get in touch",
-    topic: "Website Project",
-  },
 ];

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getLatestRun } from "@/lib/strava";
 import { getPlaylist, type SpotifyTrack } from "@/lib/spotify";
-import { hallOfFame, offers, rooms } from "@/lib/lobby";
+import { hallOfFame, rooms } from "@/lib/lobby";
 
 /**
  * Prerendered and regenerated every three hours, in step with /running.
@@ -151,28 +151,20 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── Work with me ───────────────────────────────────────────────── */}
-      <section id="front-desk" className="scroll-mt-4 bg-[var(--color-onyx)] px-5 pt-20 pb-36 text-white sm:px-10">
+      {/* ── Say hello ───────────────────────────────────────────────── */}
+      <section className="bg-[var(--color-onyx)] px-5 pt-20 pb-36 text-white sm:px-10">
         <div className="mx-auto max-w-6xl">
-          <h2 className="font-display text-h1">Work with me</h2>
+          <h2 className="font-display text-h1">Say hello</h2>
           <p className="font-subhead mt-2 max-w-2xl text-h3 text-white/80">
-            Alongside my day job I do a bit of freelance work. If you need help with either of these,
-            get in touch.
+            Get in touch with me about speaking opportunities, collaborations, AI consultancy or
+            generally working together.
           </p>
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {offers.map((offer) => (
-              <div key={offer.title} className="flex flex-col rounded-2xl border border-white/15 p-6">
-                <h3 className="text-h3">{offer.title}</h3>
-                <p className="mt-3 flex-1 text-white/75">{offer.body}</p>
-                <Link
-                  href={`/contact?topic=${encodeURIComponent(offer.topic)}`}
-                  className="flick-trigger mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--color-spring-green)] px-5 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-85"
-                >
-                  {offer.cta} <span aria-hidden className="flick">👉</span>
-                </Link>
-              </div>
-            ))}
-          </div>
+          <Link
+            href="/contact"
+            className="flick-trigger mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--color-spring-green)] px-5 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-85"
+          >
+            Get in touch <span aria-hidden className="flick">👉</span>
+          </Link>
         </div>
       </section>
     </main>
