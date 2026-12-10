@@ -120,3 +120,34 @@ export async function getStravaStats(): Promise<StravaStats | null> {
     throw err;
   }
 }
+
+export type LatestRun = {
+  name: string;
+  distanceKm: number;
+  date: string;
+  url: string;
+};
+
+/**
+ * The most recent run, for the "Now" line on the home page. One page of ten
+ * activities, so it stays cheap next to getStravaStats. Fails the same way:
+ * null during a build, a throw at runtime so the last good page is kept.
+ */
+export async function getLatestRun(): Promise<LatestRun | null> {
+  try {
+    const token = await getAccessToken();
+    const recent = await get<Activity[]>("/athlete/activities?per_page=10", token);
+    const run = recent.find((a) => a.type === "Run");
+    if (!run) return null;
+    return {
+      name: run.name,
+      distanceKm: Math.round(run.distance / 100) / 10,
+      date: run.start_date,
+      url: `https://www.strava.com/activities/${run.id}`,
+    };
+  } catch (err) {
+    console.error("Strava latest run error:", err);
+    if (process.env.NEXT_PHASE === "phase-production-build") return null;
+    throw err;
+  }
+}

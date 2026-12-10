@@ -5,6 +5,7 @@ import { useState } from "react";
 const topics = [
   "Content Collaboration",
   "CX Consulting",
+  "Website Project",
   "Let's Work Together",
 ];
 
@@ -15,10 +16,10 @@ type FormData = {
   message: string;
 };
 
-export default function ContactForm() {
+export default function ContactForm({ initialTopic = "" }: { initialTopic?: string }) {
   const [step, setStep] = useState(1);
   const total = 5;
-  const [form, setForm] = useState<FormData>({ name: "", email: "", topic: "", message: "" });
+  const [form, setForm] = useState<FormData>({ name: "", email: "", topic: topics.includes(initialTopic) ? initialTopic : "", message: "" });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 

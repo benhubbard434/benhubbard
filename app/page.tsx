@@ -1,18 +1,172 @@
 import Image from "next/image";
+import Link from "next/link";
+import { getLatestRun } from "@/lib/strava";
+import { getPlaylist, type SpotifyTrack } from "@/lib/spotify";
+import { hallOfFame, offers, rooms } from "@/lib/lobby";
 
-export default function Home() {
+/**
+ * Prerendered and regenerated every three hours, in step with /running.
+ * `force-static` for the same reason as /music: the Strava and Spotify token
+ * requests are POSTs, which would otherwise flip the page to dynamic
+ * rendering and hit both APIs on every visit.
+ */
+export const dynamic = "force-static";
+export const revalidate = 10800;
+
+const shortDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "Europe/London",
+  });
+
+function latestAdded(tracks: SpotifyTrack[]): SpotifyTrack | null {
+  return tracks.reduce<SpotifyTrack | null>(
+    (best, t) => (!best || (t.addedAt ?? "") > (best.addedAt ?? "") ? t : best),
+    null
+  );
+}
+
+export default async function Home() {
+  const [run, playlist] = await Promise.all([getLatestRun(), getPlaylist()]);
+  const track = playlist ? latestAdded(playlist.tracks) : null;
+
   return (
-    <main className="relative w-full h-screen -mb-24">
-      {/* Hero image — replace hero.jpg with your photo */}
-      <Image
-        src="/images/hero.jpg"
-        alt="Ben Hubbard"
-        fill
-        priority
-        className="object-cover object-center"
-      />
-      {/* Fallback background behind image */}
-      <div className="absolute inset-0 bg-gray-200 -z-10" aria-hidden />
+    <main data-full-bleed className="flex flex-col">
+      {/* ── Entrance ─────────────────────────────────────────────────── */}
+      <section className="relative h-[88svh] min-h-[520px] w-full overflow-hidden bg-gray-200">
+        <Image
+          src="/images/hero.jpg"
+          alt="Ben Hubbard, laughing at a table outdoors with friends"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0) 70%)" }}
+          aria-hidden
+        />
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-32 sm:px-10 md:pb-36">
+          <div className="mx-auto max-w-6xl text-white">
+            <h1 className="font-display text-display">Ben Hubbard</h1>
+            <p className="font-subhead mt-3 text-h3 text-white/90">
+              Customer success leader. Runner. Maker of things.
+            </p>
+            <p className="mt-5 max-w-xl text-white/80">
+              This site is my museum: the work, the miles, the music and the side quests. Have a wander.
+            </p>
+            <a
+              href="#front-desk"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-colors hover:bg-[var(--color-spring-green)]"
+            >
+              Work with me <span aria-hidden>↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Now ──────────────────────────────────────────────────────── */}
+      {(run || track) && (
+        <section aria-label="Right now" className="border-b border-black/10 bg-[#f5f5f0]">
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-4 text-sm sm:flex-row sm:items-center sm:gap-8 sm:px-10">
+            <span className="flex items-center gap-2 font-medium uppercase tracking-wider">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-spring-green)] opacity-75 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#03b84f]" />
+              </span>
+              Now
+            </span>
+            {run && (
+              <a href={run.url} target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:text-black">
+                🏃 Last ran <strong className="font-medium text-black">{run.distanceKm} km</strong> on {shortDate(run.date)}
+              </a>
+            )}
+            {track && (
+              <a href={track.url} target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:text-black">
+                🎵 On repeat: <strong className="font-medium text-black">{track.name}</strong> by {track.artists}
+              </a>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* ── The rooms ────────────────────────────────────────────────── */}
+      <section className="px-5 pt-20 pb-16 sm:px-10">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-display text-h1">The rooms</h2>
+          <p className="font-subhead mt-2 text-h4 text-gray-600">Pick a door.</p>
+          <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {rooms.map((room, i) => (
+              <li key={room.href}>
+                <Link
+                  href={room.href}
+                  className="group flex h-full min-h-44 sm:min-h-56 flex-col justify-between rounded-2xl p-5 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-black"
+                  style={{ background: room.ground, color: room.ink }}
+                >
+                  <div className="flex items-start justify-between text-xs font-medium uppercase tracking-wider opacity-70">
+                    <span>Room {String(i + 1).padStart(2, "0")}</span>
+                    <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  </div>
+                  <div>
+                    <p className="font-display text-h3 uppercase">{room.title}</p>
+                    <p className="font-subhead mt-1 text-h4">{room.stat}</p>
+                    <p className="mt-2 text-sm leading-snug opacity-80">{room.blurb}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── Hall of fame ─────────────────────────────────────────────── */}
+      <section className="pt-8 pb-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-10">
+          <h2 className="font-display text-h1">Hall of fame</h2>
+          <p className="font-subhead mt-2 text-h4 text-gray-600">A few things I&apos;m proud of, newest first.</p>
+        </div>
+        <ol className="mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 sm:scroll-px-10 sm:px-10 lg:scroll-px-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))]">
+          {hallOfFame.map((plaque) => (
+            <li key={plaque.title} className="w-64 shrink-0 snap-start">
+              <Link
+                href={plaque.href}
+                className="flex h-full flex-col rounded-2xl border border-black/10 bg-[#f5f5f0] p-5 transition-colors hover:border-black/40"
+              >
+                <span className="font-display text-h2 text-[var(--color-tomato-jam)]">{plaque.year}</span>
+                <span className="mt-3 font-medium leading-snug">{plaque.title}</span>
+                {plaque.detail && <span className="mt-1 text-sm text-gray-600">{plaque.detail}</span>}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ── Front desk ───────────────────────────────────────────────── */}
+      <section id="front-desk" className="scroll-mt-4 bg-[var(--color-onyx)] px-5 pt-20 pb-36 text-white sm:px-10">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-display text-h1">Front desk</h2>
+          <p className="font-subhead mt-2 max-w-2xl text-h3 text-white/80">
+            I take on a small amount of outside work. If one of these sounds useful, say hello.
+          </p>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {offers.map((offer) => (
+              <div key={offer.title} className="flex flex-col rounded-2xl border border-white/15 p-6">
+                <h3 className="text-h3">{offer.title}</h3>
+                <p className="mt-3 flex-1 text-white/75">{offer.body}</p>
+                <Link
+                  href={`/contact?topic=${encodeURIComponent(offer.topic)}`}
+                  className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--color-spring-green)] px-5 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-85"
+                >
+                  {offer.cta} <span aria-hidden>→</span>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
