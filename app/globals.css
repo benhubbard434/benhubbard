@@ -1196,14 +1196,10 @@ body:has([data-full-bleed]) {
 
 /* A 👉 that wobbles like a flicked doorstop spring when its link is hovered,
    focused, clicked or tapped: a big first swing that dies away. It pivots at
-   the wrist, the left edge for 👉 and the top for 👇. */
+   the wrist. */
 .flick {
   display: inline-block;
   transform-origin: 10% 60%;
-}
-
-.flick-down {
-  transform-origin: 50% 10%;
 }
 
 @keyframes flick {

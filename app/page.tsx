@@ -56,12 +56,6 @@ export default async function Home() {
               I manage a customer success team at Ashby. This site is where I keep everything else:
               running, music, travel and the things I&apos;ve made.
             </p>
-            <a
-              href="#front-desk"
-              className="flick-trigger mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-colors hover:bg-[var(--color-spring-green)]"
-            >
-              Work with me <span aria-hidden className="flick flick-down">👇</span>
-            </a>
           </div>
         </div>
       </section>
