@@ -58,9 +58,9 @@ export default async function Home() {
             </p>
             <a
               href="#front-desk"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-colors hover:bg-[var(--color-spring-green)]"
+              className="flick-trigger mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-colors hover:bg-[var(--color-spring-green)]"
             >
-              Work with me <span aria-hidden>↓</span>
+              Work with me <span aria-hidden className="flick flick-down">👇</span>
             </a>
           </div>
         </div>
@@ -100,12 +100,14 @@ export default async function Home() {
               <li key={room.href}>
                 <Link
                   href={room.href}
-                  className="group flex h-full min-h-44 sm:min-h-56 flex-col justify-between rounded-2xl p-5 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-black"
+                  className="flick-trigger group flex h-full min-h-44 sm:min-h-56 flex-col justify-between rounded-2xl p-5 transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-black"
                   style={{ background: room.ground, color: room.ink }}
                 >
-                  <div className="flex items-start justify-between text-xs font-medium uppercase tracking-wider opacity-70">
-                    <span>{String(i + 1).padStart(2, "0")}</span>
-                    <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  <div className="flex items-start justify-between">
+                    <span className="text-xs font-medium uppercase tracking-wider opacity-70">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span aria-hidden className="flick text-2xl leading-none">👉</span>
                   </div>
                   <div>
                     <p className="font-display text-h3 uppercase">{room.title}</p>
@@ -171,9 +173,9 @@ export default async function Home() {
                 <p className="mt-3 flex-1 text-white/75">{offer.body}</p>
                 <Link
                   href={`/contact?topic=${encodeURIComponent(offer.topic)}`}
-                  className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--color-spring-green)] px-5 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-85"
+                  className="flick-trigger mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--color-spring-green)] px-5 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-85"
                 >
-                  {offer.cta} <span aria-hidden>→</span>
+                  {offer.cta} <span aria-hidden className="flick">👉</span>
                 </Link>
               </div>
             ))}

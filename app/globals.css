@@ -1191,3 +1191,38 @@ body:has([data-full-bleed]) {
     display: none;
   }
 }
+
+/* --- Pointing-finger arrows ----------------------------------------------- */
+
+/* A 👉 that wobbles like a flicked doorstop spring when its link is hovered,
+   focused, clicked or tapped: a big first swing that dies away. It pivots at
+   the wrist, the left edge for 👉 and the top for 👇. */
+.flick {
+  display: inline-block;
+  transform-origin: 10% 60%;
+}
+
+.flick-down {
+  transform-origin: 50% 10%;
+}
+
+@keyframes flick {
+  0%   { transform: rotate(0deg); }
+  8%   { transform: rotate(-30deg); }
+  20%  { transform: rotate(24deg); }
+  32%  { transform: rotate(-17deg); }
+  44%  { transform: rotate(12deg); }
+  56%  { transform: rotate(-8deg); }
+  68%  { transform: rotate(5deg); }
+  80%  { transform: rotate(-2.5deg); }
+  90%  { transform: rotate(1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flick-trigger:hover .flick,
+  .flick-trigger:focus-visible .flick,
+  .flick-trigger:active .flick {
+    animation: flick 900ms ease-in-out;
+  }
+}
