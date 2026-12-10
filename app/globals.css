@@ -1148,3 +1148,46 @@ body:has([data-full-bleed]) {
     transition: none;
   }
 }
+
+/* --- Home page hall of fame ----------------------------------------------- */
+
+/* The track holds two identical lists, so sliding it left by half lands the
+   second exactly where the first began and the loop has no seam. Each plaque
+   carries its own right padding rather than the list a gap, so both halves
+   are exactly the same width. */
+.fame-strip {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.fame-track {
+  display: flex;
+  width: max-content;
+  animation: fame-scroll 70s linear infinite;
+}
+
+.fame-strip:hover .fame-track,
+.fame-strip:focus-within .fame-track {
+  animation-play-state: paused;
+}
+
+@keyframes fame-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* No motion: a still strip you scroll yourself, with the copy dropped. */
+@media (prefers-reduced-motion: reduce) {
+  .fame-strip {
+    overflow-x: auto;
+    mask-image: none;
+    padding-inline: 1.25rem;
+  }
+  .fame-track {
+    animation: none;
+  }
+  .fame-strip [data-fame-copy] {
+    display: none;
+  }
+}

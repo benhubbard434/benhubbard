@@ -91,10 +91,10 @@ export default async function Home() {
         </section>
       )}
 
-      {/* ── The rooms ────────────────────────────────────────────────── */}
+      {/* ── Have a look around ────────────────────────────────────────────────── */}
       <section className="px-5 pt-20 pb-16 sm:px-10">
         <div className="mx-auto max-w-6xl">
-          <h2 className="font-display text-h1">The rooms</h2>
+          <h2 className="font-display text-h1">Have a look around</h2>
           <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {rooms.map((room, i) => (
               <li key={room.href}>
@@ -104,7 +104,7 @@ export default async function Home() {
                   style={{ background: room.ground, color: room.ink }}
                 >
                   <div className="flex items-start justify-between text-xs font-medium uppercase tracking-wider opacity-70">
-                    <span>Room {String(i + 1).padStart(2, "0")}</span>
+                    <span>{String(i + 1).padStart(2, "0")}</span>
                     <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                   </div>
                   <div>
@@ -124,20 +124,36 @@ export default async function Home() {
         <div className="mx-auto max-w-6xl px-5 sm:px-10">
           <h2 className="font-display text-h1">Hall of fame</h2>
         </div>
-        <ol className="mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 sm:scroll-px-10 sm:px-10 lg:scroll-px-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))] lg:px-[max(2.5rem,calc((100vw-72rem)/2+2.5rem))]">
-          {hallOfFame.map((plaque) => (
-            <li key={plaque.title} className="w-64 shrink-0 snap-start">
-              <Link
-                href={plaque.href}
-                className="flex h-full flex-col rounded-2xl border border-black/10 bg-[#f5f5f0] p-5 transition-colors hover:border-black/40"
+        {/* Two copies of the list slide left together and loop seamlessly. The
+            second is hidden from screen readers and the keyboard. Hovering or
+            focusing pauses it; reduced motion turns it back into a plain
+            scrolling strip. See .fame-strip in globals.css. */}
+        <div className="fame-strip mt-10 pb-4">
+          <div className="fame-track">
+            {[false, true].map((copy) => (
+              <ol
+                key={String(copy)}
+                className="flex"
+                aria-hidden={copy || undefined}
+                inert={copy || undefined}
+                data-fame-copy={copy || undefined}
               >
-                <span className="font-display text-h2 text-[var(--color-tomato-jam)]">{plaque.year}</span>
-                <span className="mt-3 font-medium leading-snug">{plaque.title}</span>
-                {plaque.detail && <span className="mt-1 text-sm text-gray-600">{plaque.detail}</span>}
-              </Link>
-            </li>
-          ))}
-        </ol>
+                {hallOfFame.map((plaque) => (
+                  <li key={plaque.title} className="w-64 shrink-0 pr-3">
+                    <Link
+                      href={plaque.href}
+                      className="flex h-full flex-col rounded-2xl border border-black/10 bg-[#f5f5f0] p-5 transition-colors hover:border-black/40"
+                    >
+                      <span className="font-display text-h2 text-[var(--color-tomato-jam)]">{plaque.year}</span>
+                      <span className="mt-3 font-medium leading-snug">{plaque.title}</span>
+                      {plaque.detail && <span className="mt-1 text-sm text-gray-600">{plaque.detail}</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* ── Work with me ───────────────────────────────────────────────── */}
