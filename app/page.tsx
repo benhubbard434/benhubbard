@@ -53,8 +53,7 @@ export default async function Home() {
           <div className="mx-auto max-w-6xl text-white">
             <h1 className="font-display text-display">Ben Hubbard</h1>
             <p className="font-subhead mt-3 max-w-2xl text-h3 text-white/90">
-              I manage a customer success team at Ashby. This site is where I keep everything else:
-              running, music, travel and the things I&apos;ve made.
+              Hey 👋 I look after customers at Ashby and spend most weekends running. Have a nose around.
             </p>
           </div>
         </div>
