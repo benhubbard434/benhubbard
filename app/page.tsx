@@ -49,14 +49,26 @@ export default async function Home() {
           style={{ background: "linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0) 70%)" }}
           aria-hidden
         />
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-32 sm:px-10 md:pb-36">
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-40 sm:px-10 xl:pb-36">
           <div className="mx-auto max-w-6xl text-white">
             <h1 className="font-display text-display">Ben Hubbard</h1>
             <p className="font-subhead mt-3 max-w-2xl text-h3 text-white/90">
-              Hi, I&apos;m Ben 👋 CS at Ashby by day, parkrun regular by weekend, and tinkering at night. Here&apos;s my corner of the internet.
+              Hi, I&apos;m Ben 👋 Customer success at Ashby by day, parkrun regular by weekend, and tinkering at night. Here&apos;s my corner of the internet.
             </p>
           </div>
         </div>
+        {/* Scroll hint. Kept clear of the floating nav, which is 75vw wide:
+            just above it, until the screen is wide enough (xl) for the hint
+            to sit in the corner beside it. */}
+        <a
+          href="#look-around"
+          className="flick-trigger absolute right-5 bottom-28 flex items-center gap-2 text-xs font-medium tracking-wider text-white/85 uppercase hover:text-white sm:right-10 xl:bottom-10"
+        >
+          Scroll
+          <span aria-hidden className="scroll-hint text-2xl leading-none">
+            👇
+          </span>
+        </a>
       </section>
 
       {/* ── Now ──────────────────────────────────────────────────────── */}
@@ -85,7 +97,7 @@ export default async function Home() {
       )}
 
       {/* ── Have a look around ────────────────────────────────────────────────── */}
-      <section className="px-5 pt-20 pb-16 sm:px-10">
+      <section id="look-around" className="px-5 pt-20 pb-16 sm:px-10">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-display text-h1">Have a look around</h2>
           <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

@@ -1222,3 +1222,29 @@ body:has([data-full-bleed]) {
     animation: flick 900ms ease-in-out;
   }
 }
+
+/* --- Home page scroll hint ----------------------------------------------- */
+
+/* A 👇 that bobs down and back every couple of seconds, so it reads as
+   "there's more below" without ever going still. Hover, focus or a tap
+   swaps the bob for the same spring wobble as the 👉 links. */
+.scroll-hint {
+  display: inline-block;
+  transform-origin: 50% 10%;
+}
+
+@keyframes scroll-bob {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-hint {
+    animation: scroll-bob 2.2s ease-in-out infinite;
+  }
+  .flick-trigger:hover .scroll-hint,
+  .flick-trigger:focus-visible .scroll-hint,
+  .flick-trigger:active .scroll-hint {
+    animation: flick 900ms ease-in-out;
+  }
+}
