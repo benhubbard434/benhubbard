@@ -129,5 +129,5 @@ export const hallOfFame: Plaque[] = [
     href: "/blog",
   },
   { year: "2015", title: "Launched benhubbard.co.uk", href: "/side-quests/building-this-website" },
-  { year: "2014", title: "Ran a marathon", detail: "4:16:54", href: "/running" },
+  { year: "2014", title: "Ran my first and fastest marathon", detail: "4:16:54", href: "/running" },
 ];
