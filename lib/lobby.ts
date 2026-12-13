@@ -102,7 +102,7 @@ export const hallOfFame: Plaque[] = [
   },
   {
     year: "2026",
-    title: "Became Manager, Dedicated Customer Success (EMEA)",
+    title: "Promoted to Manager, Dedicated Customer Success (EMEA)",
     detail: "Ashby",
     href: "/work",
   },
