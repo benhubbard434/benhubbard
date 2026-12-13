@@ -35,7 +35,7 @@ export default async function Home() {
   return (
     <main data-full-bleed className="flex flex-col">
       {/* ── Entrance ─────────────────────────────────────────────────── */}
-      <section className="relative h-[88svh] min-h-[520px] w-full overflow-hidden bg-gray-200">
+      <section className="relative h-svh min-h-[520px] w-full overflow-hidden bg-gray-200">
         <Image
           src="/images/hero.jpg"
           alt="Ben Hubbard, laughing at a table outdoors with friends"
