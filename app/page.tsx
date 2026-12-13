@@ -49,7 +49,7 @@ export default async function Home() {
           style={{ background: "linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0) 70%)" }}
           aria-hidden
         />
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-40 sm:px-10 sm:pb-36">
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-32 sm:px-10 sm:pb-36">
           <div className="mx-auto max-w-6xl text-white">
             <h1 className="font-display text-display">Ben Hubbard</h1>
             <p className="font-subhead mt-3 max-w-2xl text-h3 text-white/90">
@@ -57,13 +57,13 @@ export default async function Home() {
             </p>
           </div>
         </div>
-        {/* Scroll hint: a small, faint arrow. Kept clear of the floating nav,
-            which spans 95vw on phones (so the arrow sits above it) and 75vw
-            from sm up (leaving room in the corner beside it). */}
+        {/* Scroll hint: a small, faint arrow in the corner beside the floating
+            nav, which is 75vw wide from sm up. Hidden on phones, where the
+            nav spans the width. */}
         <a
           href="#look-around"
           aria-label="Scroll down"
-          className="absolute right-5 bottom-28 text-white/50 transition-colors hover:text-white sm:right-8 sm:bottom-9"
+          className="absolute right-8 bottom-9 hidden text-white/50 transition-colors hover:text-white sm:block"
         >
           <svg
             className="scroll-hint"
