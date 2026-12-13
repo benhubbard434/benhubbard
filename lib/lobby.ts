@@ -113,7 +113,9 @@ export const hallOfFame: Plaque[] = [
     detail: "Bought by Bird (MessageBird)",
     href: "/work",
   },
-  { year: "2019", title: "Ran 5k in 19:39 and 10k in 40:46", href: "/running" },
+  // Newest first: the 10k was August 2019, the 5k July (see app/running/PersonalBests.tsx).
+  { year: "2019", title: "Ran a PB, 10k in 40:46", href: "/running" },
+  { year: "2019", title: "Ran a PB, 5k in 19:39", href: "/running" },
   {
     year: "2018",
     title: "Started managing CS, support and education",
