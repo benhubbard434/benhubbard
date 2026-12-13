@@ -1,25 +1,21 @@
 "use client";
 
 import { useState } from "react";
-
-const topics = [
-  "Speaking",
-  "Collaboration",
-  "AI Consultancy",
-  "Working Together",
-];
+import { CONTACT_LIMITS, CONTACT_TOPICS as topics } from "@/lib/contact";
 
 type FormData = {
   name: string;
   email: string;
   topic: string;
   message: string;
+  /** Hidden from people; only bots fill it in. See the API route. */
+  website: string;
 };
 
 export default function ContactForm() {
   const [step, setStep] = useState(1);
   const total = 5;
-  const [form, setForm] = useState<FormData>({ name: "", email: "", topic: "", message: "" });
+  const [form, setForm] = useState<FormData>({ name: "", email: "", topic: "", message: "", website: "" });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -101,6 +97,7 @@ export default function ContactForm() {
                 <input
                   type="text"
                   placeholder="Your name"
+                  maxLength={CONTACT_LIMITS.name}
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-black"
@@ -111,6 +108,7 @@ export default function ContactForm() {
                 <input
                   type="email"
                   placeholder="your@email.com"
+                  maxLength={CONTACT_LIMITS.email}
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-black"
@@ -166,9 +164,22 @@ export default function ContactForm() {
             <textarea
               rows={5}
               placeholder="Your message..."
+              maxLength={CONTACT_LIMITS.message}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
               className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-black resize-none"
+            />
+            {/* Bot trap: off-screen and skipped by keyboard and screen readers,
+                so only a bot filling in every field it finds will touch it. */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={form.website}
+              onChange={(e) => setForm({ ...form, website: e.target.value })}
+              className="absolute -left-[9999px] h-px w-px opacity-0"
             />
             {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
             <button
