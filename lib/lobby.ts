@@ -106,6 +106,12 @@ export const hallOfFame: Plaque[] = [
     detail: "Ashby",
     href: "/work",
   },
+  {
+    year: "2025",
+    title: "Ran 74km of the Isle of Wight Ultra",
+    detail: "Signed up for 100km",
+    href: "/running",
+  },
   { year: "2024", title: "Joined Ashby", detail: "Customer Success Manager", href: "/work" },
   {
     year: "2021",
@@ -116,6 +122,12 @@ export const hallOfFame: Plaque[] = [
   // Newest first: the 10k was August 2019, the 5k July (see app/running/PersonalBests.tsx).
   { year: "2019", title: "Ran a PB, 10k in 40:46", href: "/running" },
   { year: "2019", title: "Ran a PB, 5k in 19:39", href: "/running" },
+  {
+    year: "2019",
+    title: "Finished my first half ironman",
+    detail: "Swim, bike and run in the Cotswolds",
+    href: "/running",
+  },
   {
     year: "2018",
     title: "Started managing CS, support and education",
