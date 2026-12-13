@@ -49,25 +49,36 @@ export default async function Home() {
           style={{ background: "linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0) 70%)" }}
           aria-hidden
         />
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-40 sm:px-10 xl:pb-36">
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-40 sm:px-10 sm:pb-36">
           <div className="mx-auto max-w-6xl text-white">
             <h1 className="font-display text-display">Ben Hubbard</h1>
             <p className="font-subhead mt-3 max-w-2xl text-h3 text-white/90">
-              Hi, I&apos;m Ben 👋 Customer success at Ashby by day, parkrun regular by weekend, and tinkering at night. Here&apos;s my corner of the internet.
+              Hi, I&apos;m Ben 👋 Customer Success at Ashby by day, parkrun regular by weekend, and tinkering at night. Here&apos;s my corner of the internet.
             </p>
           </div>
         </div>
-        {/* Scroll hint. Kept clear of the floating nav, which is 75vw wide:
-            just above it, until the screen is wide enough (xl) for the hint
-            to sit in the corner beside it. */}
+        {/* Scroll hint: a small, faint arrow. Kept clear of the floating nav,
+            which spans 95vw on phones (so the arrow sits above it) and 75vw
+            from sm up (leaving room in the corner beside it). */}
         <a
           href="#look-around"
-          className="flick-trigger absolute right-5 bottom-28 flex items-center gap-2 text-xs font-medium tracking-wider text-white/85 uppercase hover:text-white sm:right-10 xl:bottom-10"
+          aria-label="Scroll down"
+          className="absolute right-5 bottom-28 text-white/50 transition-colors hover:text-white sm:right-8 sm:bottom-9"
         >
-          Scroll
-          <span aria-hidden className="scroll-hint text-2xl leading-none">
-            👇
-          </span>
+          <svg
+            className="scroll-hint"
+            width="20"
+            height="28"
+            viewBox="0 0 20 28"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+          >
+            <path d="M10 2v23M3 18l7 7 7-7" />
+          </svg>
         </a>
       </section>
 
