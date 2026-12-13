@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getLatestRun } from "@/lib/strava";
 import { getPlaylist, type SpotifyTrack } from "@/lib/spotify";
 import { hallOfFame, rooms } from "@/lib/lobby";
+import { jsonLd, pageMetadata, personJsonLd, SITE_DESCRIPTION } from "@/lib/seo";
 
 /**
  * Prerendered and regenerated every three hours, in step with /running.
@@ -12,6 +14,13 @@ import { hallOfFame, rooms } from "@/lib/lobby";
  */
 export const dynamic = "force-static";
 export const revalidate = 10800;
+
+export const metadata: Metadata = pageMetadata({
+  title: "Home",
+  absoluteTitle: "Ben Hubbard — Customer Success, running and tinkering",
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
 
 const shortDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", {
@@ -34,6 +43,7 @@ export default async function Home() {
 
   return (
     <main data-full-bleed className="flex flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(personJsonLd) }} />
       {/* ── Entrance ─────────────────────────────────────────────────── */}
       <section className="relative h-svh min-h-[520px] w-full overflow-hidden bg-gray-200">
         <Image

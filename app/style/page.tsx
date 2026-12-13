@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Style — Ben Hubbard",
+export const metadata: Metadata = pageMetadata({
+  title: "Style",
   description: "Colour, type and motion guidelines for benhubbard.co.uk.",
-};
+  path: "/style",
+});
 
 const palette = [
   { hex: "#C4392C", name: "Tomato Jam", token: "--color-tomato-jam", use: "Menu overlay", ink: "#fff" },

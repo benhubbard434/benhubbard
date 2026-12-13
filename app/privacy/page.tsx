@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — Ben Hubbard",
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
   description: "What this site collects, and what happens to it.",
-};
+  path: "/privacy",
+});
 
 /**
  * Placeholder copy. The contact form posts to Supabase and sends mail through

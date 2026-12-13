@@ -1,10 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import { getSupabase, type BlogPost } from "@/lib/supabase";
 import CategoryPill, { categoryHref } from "@/components/CategoryPill";
 import ScrollProgress from "@/components/ScrollProgress";
 import PostTabRail from "@/components/PostTabRail";
 import { provenanceFor, provenanceFromRow } from "@/lib/ai-provenance";
+import { excerpt, firstImage, pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +44,8 @@ function readingStats(html: string) {
   return { words, minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)) };
 }
 
-async function getPost(slug: string): Promise<BlogPost | null> {
+// Cached per request, so the metadata and the page share one query.
+const getPost = cache(async (slug: string): Promise<BlogPost | null> => {
   try {
     const { data } = await getSupabase()
       .from("blog_posts")
@@ -53,11 +57,24 @@ async function getPost(slug: string): Promise<BlogPost | null> {
   } catch {
     return null;
   }
-}
+});
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  if (!post) return {};
+  return pageMetadata({
+    title: post.title,
+    description: excerpt(post.content),
+    path: `/blog/${slug}`,
+    image: firstImage(post.content),
+    article: { publishedTime: post.date },
+  });
+}
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Google_Sans_Flex, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import BottomNav from "@/components/BottomNav";
 import GlobalTabRail from "@/components/GlobalTabRail";
 import SiteChrome from "@/components/SiteChrome";
@@ -27,9 +28,12 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
+// Pages set their own title, description and link preview through
+// pageMetadata in lib/seo.ts; these are only the fallbacks.
 export const metadata: Metadata = {
-  title: "Ben Hubbard",
-  description: "Customer Success leader, runner/part time triathlete & maker.",
+  metadataBase: new URL(SITE_URL),
+  title: { template: `%s — ${SITE_NAME}`, default: SITE_NAME },
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({
@@ -38,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${googleSansFlex.variable} ${archivo.variable} ${instrumentSerif.variable}`}>
+    <html lang="en-GB" className={`${googleSansFlex.variable} ${archivo.variable} ${instrumentSerif.variable}`}>
       <body className="min-h-screen pb-24">
         <SiteChrome>
           <GlobalTabRail />

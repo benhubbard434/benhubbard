@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "AI Usage — Ben Hubbard",
+export const metadata: Metadata = pageMetadata({
+  title: "AI Usage",
   description: "How AI is and isn't used on this site.",
-};
+  path: "/ai-usage",
+});
 
 /**
  * Placeholder copy. Every string below marked TODO is a claim about how Ben

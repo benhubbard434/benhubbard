@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import ContactForm from "./ContactForm";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Say hello",
+  description:
+    "Get in touch about speaking opportunities, collaborations, AI consultancy or generally working together.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

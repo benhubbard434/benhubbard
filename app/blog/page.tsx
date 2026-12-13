@@ -1,5 +1,13 @@
 import { BLOG_CATEGORIES, getSupabase, type BlogPost } from "@/lib/supabase";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import BlogClient from "./BlogClient";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Blog",
+  description: "Posts on customer success, work and life, going back to 2016.",
+  path: "/blog",
+});
 
 export const dynamic = "force-dynamic";
 

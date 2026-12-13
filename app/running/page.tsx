@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { getStravaStats } from "@/lib/strava";
+import { pageMetadata } from "@/lib/seo";
 import StravaStats from "./StravaStats";
 import ParkrunSection from "./ParkrunSection";
 import PersonalBests from "./PersonalBests";
@@ -12,6 +14,13 @@ import PersonalBests from "./PersonalBests";
  */
 export const dynamic = "force-static";
 export const revalidate = 10800;
+
+export const metadata: Metadata = pageMetadata({
+  title: "Running",
+  description: "My Strava stats, personal bests and every parkrun I've run.",
+  path: "/running",
+  image: "/images/running-1.jpg",
+});
 
 const runningPhotos = [
   "/images/running-1.jpg",

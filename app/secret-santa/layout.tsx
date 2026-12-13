@@ -6,7 +6,7 @@ const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable:
 
 // Private: shared with family directly, so it stays out of search and the nav.
 export const metadata: Metadata = {
-  title: "Secret Santa",
+  title: { absolute: "Secret Santa" },
   description: "",
   robots: { index: false, follow: false, nocache: true },
 };

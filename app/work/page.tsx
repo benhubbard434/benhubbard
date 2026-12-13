@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import WorkClient from "./WorkClient";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Work",
+  description:
+    "Twelve years in customer success, from PAYMILL to Ashby, plus the side quests: speaking, mentoring, travel and building things.",
+  path: "/work",
+});
 
 type Props = {
   searchParams: Promise<{ tab?: string | string[] }>;

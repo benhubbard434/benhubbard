@@ -3,7 +3,7 @@ import BriefForm from "./BriefForm";
 
 // Sent to clients directly, so it stays out of the nav and out of search.
 export const metadata: Metadata = {
-  title: "Website Project Brief — Ben Hubbard",
+  title: "Website Project Brief",
   description: "Tell me about your website project.",
   robots: { index: false, follow: false },
 };

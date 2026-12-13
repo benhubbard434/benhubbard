@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { sideQuests, sideQuestGround } from "@/lib/side-quests";
+import { pageMetadata } from "@/lib/seo";
 import BuildingThisWebsite from "./BuildingThisWebsite";
 import ComingSoon from "./ComingSoon";
 import Mentoring from "./Mentoring";
@@ -22,10 +23,27 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+/**
+ * For search and link previews, where a quest has no description of its own
+ * (adding one to lib/side-quests.ts would also put it on its card on /work).
+ */
+const SEO_DESCRIPTIONS: Record<string, string> = {
+  travel: "A map of everywhere I've been, with photos from the trips.",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const quest = ownPages.find((q) => q.slug === slug);
-  return quest ? { title: `${quest.title} — Ben Hubbard` } : {};
+  if (!quest) return {};
+  return {
+    ...pageMetadata({
+      title: quest.title,
+      description:
+        quest.description ?? SEO_DESCRIPTIONS[quest.slug] ?? `${quest.title}: one of Ben Hubbard's side quests.`,
+      path: `/side-quests/${quest.slug}`,
+    }),
+    ...(quest.draft ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function SideQuestPage({ params }: Props) {

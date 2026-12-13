@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getPlaylist } from "@/lib/spotify";
+import { pageMetadata } from "@/lib/seo";
 import MusicClient from "./MusicClient";
 
 /**
@@ -17,11 +18,11 @@ import MusicClient from "./MusicClient";
 export const dynamic = "force-static";
 export const revalidate = 21600;
 
-export const metadata: Metadata = {
-  title: "Ten of the Month — Ben Hubbard",
-  description:
-    "Every month(ish), I curate my ten favourite tracks on repeat. Listen here.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Ten of the Month",
+  description: "Every month(ish), I curate my ten favourite tracks on repeat. Listen here.",
+  path: "/music",
+});
 
 export default async function MusicPage() {
   const playlist = await getPlaylist();

@@ -15,6 +15,8 @@ export type SideQuest = {
   ground?: string;
   /** Type colour on the ground; dark unless set. */
   ink?: string;
+  /** A placeholder for now: kept out of search and the sitemap. */
+  draft?: boolean;
 };
 
 export function sideQuestHref(quest: SideQuest): string {
@@ -63,6 +65,7 @@ export const sideQuests: SideQuest[] = [
     slug: "post-sales-party",
     title: "Post Sales Party 🎉",
     emoji: "🎙️",
+    draft: true,
     description:
       "Launching a community and content series for post-sales professionals. Conversations, events, and resources for CS, support, and enablement leaders.",
   },
@@ -92,6 +95,7 @@ export const sideQuests: SideQuest[] = [
     slug: "website-projects",
     title: "Website Projects",
     emoji: "🌐",
+    draft: true,
   },
   {
     slug: "music-curation",
