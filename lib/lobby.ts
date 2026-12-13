@@ -94,7 +94,12 @@ export type Plaque = {
 
 /** Newest first. */
 export const hallOfFame: Plaque[] = [
-  { year: "2026", title: "Spoke at TRC", detail: "October", href: "/side-quests/public-speaking" },
+  {
+    year: "2026",
+    title: "Took the Talent Trends talk to TRC",
+    detail: "The Recruitment Conference",
+    href: "/side-quests/public-speaking",
+  },
   {
     year: "2026",
     title: "Launched Ashby's first EMEA Talent Trends report",

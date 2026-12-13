@@ -14,12 +14,31 @@ const EMBED_ORIGIN = "https://www.youtube-nocookie.com";
 
 const TALK = {
   title: "EMEA Talent Trends: Inside the Data Shaping Hiring Today",
-  event: "Ashby One London",
-  date: "September 2026",
   runtime: "29:57",
   recap: "https://www.ashbyhq.com/ashby-one/2026/london/talent-trends",
   report: "https://www.ashbyhq.com/talent-trends-report",
 };
+
+/**
+ * Every night the talk has played, oldest first. Only Ashby One has a public
+ * recording; the TRC one is private, so that night shows a photo instead.
+ */
+const NIGHTS = [
+  { id: "ashby-one", event: "Ashby One London", month: "Sep", year: "2026", date: "September 2026" },
+  {
+    id: "trc",
+    event: "The Recruitment Conference",
+    month: "Oct",
+    year: "2026",
+    date: "October 2026",
+    photo: {
+      src: "/images/speaking/trc-2026.jpg",
+      alt: "Ben hosting the Talent Trends panel at The Recruitment Conference, two panellists beside him and Ashby's charts on the screen behind",
+    },
+  },
+] as const;
+
+type NightId = (typeof NIGHTS)[number]["id"];
 
 /** From the video's own chapter list on YouTube. */
 const CHAPTERS: { at: string; title: string }[] = [
@@ -45,7 +64,7 @@ const SPEAKERS = [
   { name: "Célia Sauthier", role: "Director, Talent Acquisition", org: "Moss" },
 ];
 
-const MARQUEE = ["Ashby One London", "EMEA Talent Trends", "Host", "Three speakers", "Twenty-nine minutes", "One report"];
+const MARQUEE = ["Ashby One London", "The Recruitment Conference", "EMEA Talent Trends", "Host", "Two stages", "One report"];
 
 function seconds(at: string): number {
   return at.split(":").reduce((total, part) => total * 60 + Number(part), 0);
@@ -71,6 +90,16 @@ export default function PublicSpeaking() {
   const [playing, setPlaying] = useState(false);
   const [start, setStart] = useState(0);
   const [current, setCurrent] = useState<string | null>(null);
+  const [nightId, setNightId] = useState<NightId>("ashby-one");
+  const night = NIGHTS.find((n) => n.id === nightId)!;
+  const photo = "photo" in night ? night.photo : null;
+
+  // Switching nights swaps the screen, so stop any video that was playing.
+  const pickNight = (id: NightId) => {
+    setNightId(id);
+    setPlaying(false);
+    setCurrent(null);
+  };
 
   const stageRef = useRef<HTMLElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
@@ -153,7 +182,7 @@ export default function PublicSpeaking() {
         <div className="relative mx-auto w-full max-w-6xl">
           <p className="mb-6 flex items-center gap-3 text-sm uppercase tracking-[0.2em]" style={{ color: LAVENDER }}>
             <span className="ps-tally" aria-hidden="true" />
-            Live from {TALK.event}
+            On tour: {NIGHTS.map((n) => n.event).join(" · ")}
           </p>
 
           <h1 className="font-display text-[clamp(3.75rem,1rem+12vw,11rem)] leading-[0.85]">
@@ -195,6 +224,40 @@ export default function PublicSpeaking() {
           {TALK.title}
         </h2>
 
+        {/* Tour dates, like the bottom of a gig poster. Picking one puts
+            that night on the screen. */}
+        <div className="mt-12">
+          <h3 className="mb-4 text-sm uppercase tracking-[0.2em]" style={{ color: LAVENDER }}>
+            Tour dates
+          </h3>
+          <ul className="border-t-2 border-white">
+            {NIGHTS.map((n) => {
+              const showing = n.id === nightId;
+              return (
+                <li key={n.id} className="border-b border-white/30">
+                  <button
+                    type="button"
+                    onClick={() => pickNight(n.id)}
+                    aria-pressed={showing}
+                    data-active={showing}
+                    className="ps-cue flex w-full items-center gap-4 px-3 py-4 text-left md:gap-8"
+                  >
+                    <span className="font-display w-14 shrink-0 uppercase leading-tight md:w-24">
+                      <span className="block text-h4">{n.month}</span>
+                      <span className="block text-xs opacity-60">{n.year}</span>
+                    </span>
+                    <span className="font-display flex-1 text-lg uppercase leading-tight md:text-h4">{n.event}</span>
+                    {/* On phones the highlighted row says it on its own */}
+                    <span className="font-display hidden shrink-0 text-xs uppercase tracking-wider sm:inline">
+                      {showing ? "On screen" : "photo" in n ? "See the photo" : "Watch"}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <div className="lg:sticky lg:top-24">
@@ -203,7 +266,15 @@ export default function PublicSpeaking() {
                 className="ps-screen relative aspect-video overflow-hidden rounded-lg"
                 style={{ border: "3px solid #fff", boxShadow: `12px 12px 0 ${ONYX}` }}
               >
-                {playing ? (
+                {photo ? (
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 1024px) 640px, 100vw"
+                    className="object-cover object-[center_45%]"
+                  />
+                ) : playing ? (
                   <iframe
                     ref={frameRef}
                     className="absolute inset-0 h-full w-full"
@@ -245,8 +316,8 @@ export default function PublicSpeaking() {
 
               <dl className="mt-8 grid grid-cols-3 gap-4 text-sm">
                 {[
-                  ["Event", TALK.event],
-                  ["When", TALK.date],
+                  ["Event", night.event],
+                  ["When", night.date],
                   ["Role", "Host"],
                 ].map(([term, detail]) => (
                   <div key={term}>
@@ -261,30 +332,55 @@ export default function PublicSpeaking() {
           </div>
 
           <div className="lg:col-span-5">
-            <h3 className="text-h3 mb-4 flex items-baseline justify-between">
-              The setlist
-              <span className="font-sans text-sm" style={{ color: LAVENDER }}>
-                Tap to jump in
-              </span>
-            </h3>
-            <ol className="border-t-2 border-white">
-              {CHAPTERS.map((chapter, i) => (
-                <li key={chapter.at} className="border-b border-white/30">
+            {photo ? (
+              <>
+                <h3 className="text-h3 mb-4">Same talk, second stage</h3>
+                <div className="space-y-4 border-t-2 border-white pt-6 leading-relaxed">
+                  <p>
+                    A month after Ashby One, I took the Talent Trends data to {night.event} and
+                    hosted the panel again.
+                  </p>
+                  <p style={{ color: LAVENDER }}>
+                    There&apos;s no public recording of this one, so here&apos;s the room instead.
+                  </p>
                   <button
                     type="button"
-                    onClick={() => cue(chapter.at)}
-                    data-active={current === chapter.at}
-                    className="ps-cue group flex w-full items-baseline gap-4 px-3 py-4 text-left"
+                    onClick={() => pickNight("ashby-one")}
+                    className="font-display mt-4 inline-block bg-white px-5 py-3 text-xs uppercase tracking-wider transition-opacity hover:opacity-80"
+                    style={{ color: PURPLE, borderRadius: 8 }}
                   >
-                    <span className="font-display w-7 shrink-0 text-sm opacity-60">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="flex-1 leading-snug">{chapter.title}</span>
-                    <span className="font-display shrink-0 text-sm tabular-nums">{chapter.at}</span>
+                    Watch it at Ashby One
                   </button>
-                </li>
-              ))}
-            </ol>
+                </div>
+              </>
+            ) : (
+              <>
+                <h3 className="text-h3 mb-4 flex items-baseline justify-between">
+                  The setlist
+                  <span className="font-sans text-sm" style={{ color: LAVENDER }}>
+                    Tap to jump in
+                  </span>
+                </h3>
+                <ol className="border-t-2 border-white">
+                  {CHAPTERS.map((chapter, i) => (
+                    <li key={chapter.at} className="border-b border-white/30">
+                      <button
+                        type="button"
+                        onClick={() => cue(chapter.at)}
+                        data-active={current === chapter.at}
+                        className="ps-cue group flex w-full items-baseline gap-4 px-3 py-4 text-left"
+                      >
+                        <span className="font-display w-7 shrink-0 text-sm opacity-60">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="flex-1 leading-snug">{chapter.title}</span>
+                        <span className="font-display shrink-0 text-sm tabular-nums">{chapter.at}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
           </div>
         </div>
       </section>
