@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { escapeHtml as escape } from "@/lib/contact";
+import { sameOrigin } from "@/lib/same-origin";
 import { briefSections, isAnswered, type BriefAnswers } from "@/lib/website-brief";
 
-const escape = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
 export async function POST(req: NextRequest) {
+  // Only this site's own pages may post here, so a script elsewhere can't use
+  // the route to send email from the site's Resend account.
+  if (!sameOrigin(req)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+
   const body = await req.json().catch(() => null);
   const answers: BriefAnswers = body?.answers ?? {};
 
@@ -41,7 +44,9 @@ export async function POST(req: NextRequest) {
     })
     .join("");
 
-  const who = clean.organisation ? `${clean.name} (${clean.organisation})` : clean.name;
+  // Line breaks have no place in a subject line.
+  const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ");
+  const who = clean.organisation ? `${oneLine(clean.name)} (${oneLine(clean.organisation)})` : oneLine(clean.name);
 
   const resend = new Resend(process.env.RESEND_API_KEY!);
   const { error } = await resend.emails.send({

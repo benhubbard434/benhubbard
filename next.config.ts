@@ -2,8 +2,11 @@ import type { NextConfig } from "next";
 
 // Sent with every page. Stops other sites showing this one inside a frame
 // (clickjacking), shares only the domain with sites people click through to,
-// and switches off browser features the site never uses.
+// switches off browser features the site never uses, and tells browsers to
+// only ever reach it over HTTPS (HSTS, remembered for two years). Subdomains
+// are left out of HSTS so an HTTP-only one elsewhere doesn't break.
 const siteHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
